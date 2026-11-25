@@ -1,4 +1,4 @@
-# Práctica 4: 
+# Práctica 4 y 5: Implementación de una base de datos relacional y asignación de permisos empleando DDL, Restricciones de dominio, Edición de valores de una base de datos relacional empleando DML e Integridad referencial 
 
 ## Datos
 
@@ -10,7 +10,5 @@
 - Rama de trabajo requerida: `practica2`.
 - Proyecto propio: **Los postres de Malu**, el problema elegido desde P1
 - Proyecto asignado: **Obra pública municipal**.
-- Repositorio original: https://github.com/gabrielhuav/PublicMunicipalWorks_DWH
-- Fork propio: https://github.com/MADC-FS11/Data_Warehouse_static
-- Commit puesto en funcionamiento: 
-- Versión del original revisada para el modelo: `dd5766e46c2f7e06719868f2a0cf0cd8451fe867`.
+- Repositorio original: 
+- Fork propio:

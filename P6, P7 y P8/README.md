@@ -1,4 +1,4 @@
-# Práctica 4: 
+# Práctica 6, 7 y 8: Normalización de bases de datos, Álgebra relacional con los operadores de selección, proyección y de la teoría de conjuntos, Álgebra relacional con los operadores de reunión, funciones agregadas, agrupación y división, Operaciones del álgebra relacional, Dependencias funcionales y Normalización
 
 ## Datos
 
@@ -10,7 +10,5 @@
 - Rama de trabajo requerida: `practica2`.
 - Proyecto propio: **Los postres de Malu**, el problema elegido desde P1
 - Proyecto asignado: **Obra pública municipal**.
-- Repositorio original: https://github.com/gabrielhuav/PublicMunicipalWorks_DWH
-- Fork propio: https://github.com/MADC-FS11/Data_Warehouse_static
-- Commit puesto en funcionamiento: 
-- Versión del original revisada para el modelo: `dd5766e46c2f7e06719868f2a0cf0cd8451fe867`.
+- Repositorio original: 
+- Fork propio: 
