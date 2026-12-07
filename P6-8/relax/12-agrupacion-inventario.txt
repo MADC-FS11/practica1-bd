@@ -1,0 +1,1 @@
+γ id_producto; sum(cantidad) → unidades (detalle_pedido ⨝ (π id_pedido (σ estado = 'entregado' (pedido))))

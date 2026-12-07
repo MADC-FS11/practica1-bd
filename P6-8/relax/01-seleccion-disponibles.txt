@@ -1,0 +1,1 @@
+σ disponible = true ∧ precio_base <= 100 (producto)

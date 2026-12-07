@@ -1,0 +1,1 @@
+(π id_cliente (cliente)) - (π id_cliente (pedido))

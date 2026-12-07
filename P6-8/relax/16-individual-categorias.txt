@@ -1,0 +1,1 @@
+γ categoria; min(precio_base) → minimo, max(precio_base) → maximo (producto)

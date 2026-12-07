@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#542b34">
+ <title>Registrar pedido | Los postres de Malu</title>
+ <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="estilos.css">
+ <link rel="stylesheet" href="pedido.css">
+ <script defer src="pedido.js"></script>
+</head>
+<body>
+ <header class="site-header">
+  <div class="container header-inner">
+   <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">m.</span><span>Los postres <strong>de Malu</strong></span></a>
+   <a href="/#modelos">Ver modelo de datos</a>
+  </div>
+ </header>
+ <main class="container pedido">
+  <div class="intro">
+   <p class="eyebrow">Demostración · Bases de Datos</p>
+   <h1>Un pedido <em>de prueba.</em></h1>
+   <p>Elige un postre del catálogo y una fecha de entrega. Al guardar verás el folio para comprobar el pedido en PostgreSQL.</p>
+   <p class="cuidado">Usa datos inventados. No se hará un cobro ni se enviarán mensajes.</p>
+  </div>
+  <form id="formulario">
+   <div class="campos">
+    <label>Nombre de prueba<input name="nombre" placeholder="Demo ESCOM" minlength="2" maxlength="100" required></label>
+    <label>Teléfono ficticio<input name="telefono" value="0000000000" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
+    <label class="ancho">Postre<select name="producto" required><option value="">Cargando catálogo…</option></select></label>
+    <label>Cantidad<input name="cantidad" type="number" value="2" min="1" max="20" required></label>
+    <label>Fecha de entrega<input name="entrega" type="date" required></label>
+   </div>
+   <button type="submit" class="button primary" disabled>Guardar pedido</button>
+   <p id="estado" role="status" aria-live="polite">Consultando el catálogo…</p>
+  </form>
+  <noscript>Activa JavaScript para cargar el catálogo y registrar el pedido.</noscript>
+ </main>
+</body>
+</html>

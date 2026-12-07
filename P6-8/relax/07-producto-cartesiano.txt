@@ -1,0 +1,1 @@
+(π id_cliente (σ id_cliente <= 2 (cliente))) ⨯ (π id_producto (σ id_producto <= 2 (producto)))

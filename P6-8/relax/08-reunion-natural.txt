@@ -1,0 +1,1 @@
+π id_pedido, nombre (pedido ⨝ cliente)
