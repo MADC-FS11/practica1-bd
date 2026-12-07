@@ -1,0 +1,17 @@
+.pedido{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,7vw,88px);padding-block:64px 80px;align-items:start}
+.pedido h1{font-size:clamp(44px,6vw,80px);letter-spacing:-.045em;margin:20px 0}
+.pedido .intro p:not(.eyebrow){color:var(--muted);max-width:43ch}
+.pedido .cuidado{border-left:3px solid var(--rose);padding-inline-start:14px;font-size:.86rem}
+.pedido form{background:#fffaf2;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,36px)}
+.pedido .campos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pedido label{min-width:0;display:grid;gap:7px;font-size:13px;font-weight:700}
+.pedido .ancho{grid-column:1/-1}
+.pedido input,.pedido select{font:inherit;color:var(--ink);width:100%;min-height:44px;background:white;border:1px solid #a99a8e;border-radius:5px;padding:10px}
+.pedido :is(input,select):focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.pedido button{border:0;margin-top:23px;min-height:44px;cursor:pointer}
+.pedido button:disabled{opacity:.65;cursor:not-allowed}
+#estado{margin:14px 0 0;font-size:.91rem;color:var(--muted);min-height:1.6em}
+#estado[data-resultado="ok"]{color:#265d49;font-weight:700}
+#estado[data-resultado="error"]{color:#8c2543}
+@media(max-width:720px){.pedido{grid-template-columns:1fr;padding-block:36px;gap:18px}}
+@media(max-width:430px){.pedido .campos{grid-template-columns:1fr}}

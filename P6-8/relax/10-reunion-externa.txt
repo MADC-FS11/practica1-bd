@@ -1,0 +1,1 @@
+π cliente.id_cliente, nombre, id_pedido (cliente ⟕ cliente.id_cliente = pedido.id_cliente (pedido))

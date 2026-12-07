@@ -1,0 +1,3 @@
+Compras = π id_cliente, id_producto (pedido ⨝ detalle_pedido)
+Requeridos = π id_producto (σ id_producto <= 2 (producto))
+Compras ÷ Requeridos

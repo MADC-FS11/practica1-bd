@@ -1,0 +1,285 @@
+
+== MALU: datos sintéticos y comprobación de la migración ==
+         tabla         | count 
+-----------------------+-------
+ cliente               |    20
+ usuario               |    20
+ cuenta_cliente        |    10
+ cuenta_personal       |    10
+ pedido                |    20
+ detalle_pedido        |    24
+ producto              |    20
+ inventario            |    20
+ movimiento_inventario |    20
+(9 rows)
+
+ pedidos_con_cliente | referencias_rotas 
+---------------------+-------------------
+                  20 |                 0
+(1 row)
+
+[01] ¿Qué productos están disponibles y cuestan hasta 100 pesos?
+σ disponible = true ∧ precio_base <= 100 (producto)
+ id_producto |     nombre      | descripcion | categoria | precio_base | disponible | imagen 
+-------------+-----------------+-------------+-----------+-------------+------------+--------
+           1 | Producto demo 1 |             | Pasteles  |       50.00 | t          | 
+           2 | Producto demo 2 |             | Galletas  |       60.00 | t          | 
+           3 | Producto demo 3 |             | Postres   |       70.00 | t          | 
+           4 | Producto demo 4 |             | Pasteles  |       80.00 | t          | 
+           6 | Producto demo 6 |             | Postres   |      100.00 | t          | 
+(5 rows)
+
+[02] ¿Qué categorías distintas ofrece el catálogo?
+π categoria (producto)
+ categoria 
+-----------
+ Galletas
+ Pasteles
+ Postres
+(3 rows)
+
+[03] ¿Qué pedidos entregados tenemos y para qué cliente?
+π id_pedido, id_cliente (σ estado = entregado (pedido))
+ id_pedido | id_cliente 
+-----------+------------
+         3 |          3
+         7 |          7
+        11 |         11
+        15 |         15
+        19 |          3
+(5 rows)
+
+[04] ¿Quién hizo al menos un pedido confirmado o entregado?
+(π id_cliente (σ estado = confirmado (pedido))) ∪ (π id_cliente (σ estado = entregado (pedido)))
+ id_cliente 
+------------
+          2
+          3
+          6
+          7
+         10
+         11
+         14
+         15
+(8 rows)
+
+[05] ¿Qué clientes nunca han hecho un pedido?
+(π id_cliente (cliente)) - (π id_cliente (pedido))
+ id_cliente 
+------------
+         17
+         18
+         19
+         20
+(4 rows)
+
+[06] ¿Qué clientes tienen una cuenta y al menos un pedido?
+(π id_cliente (cuenta_cliente)) ∩ (π id_cliente (pedido))
+ id_cliente 
+------------
+          1
+          2
+          3
+          4
+          5
+          6
+          7
+          8
+          9
+         10
+(10 rows)
+
+[07] ¿Qué combinaciones habría entre los dos primeros clientes y los dos primeros productos?
+(π id_cliente (σ id_cliente <= 2 (cliente))) ⨯ (π id_producto (σ id_producto <= 2 (producto)))
+ id_cliente | id_producto 
+------------+-------------
+          1 |           1
+          1 |           2
+          2 |           1
+          2 |           2
+(4 rows)
+
+[08] ¿A nombre de quién está cada pedido?
+π id_pedido, nombre (pedido ⨝ cliente)
+ id_pedido |     nombre      
+-----------+-----------------
+         1 | Cliente demo 1
+         2 | Cliente demo 2
+         3 | Cliente demo 3
+         4 | Cliente demo 4
+         5 | Cliente demo 5
+         6 | Cliente demo 6
+         7 | Cliente demo 7
+         8 | Cliente demo 8
+         9 | Cliente demo 9
+        10 | Cliente demo 10
+        11 | Cliente demo 11
+        12 | Cliente demo 12
+        13 | Cliente demo 13
+        14 | Cliente demo 14
+        15 | Cliente demo 15
+        16 | Cliente demo 16
+        17 | Cliente demo 1
+        18 | Cliente demo 2
+        19 | Cliente demo 3
+        20 | Cliente demo 4
+(20 rows)
+
+[09] ¿Qué renglones superan dos unidades y su precio unitario es menor al doble del precio base?
+π id_pedido, nro_renglon, nombre (detalle_pedido ⨝ detalle_pedido.id_producto = producto.id_producto ∧ cantidad > 2 ∧ precio_unitario < precio_base * 2 (producto))
+ id_pedido | nro_renglon |      nombre      
+-----------+-------------+------------------
+         2 |           1 | Producto demo 2
+         3 |           1 | Producto demo 3
+         6 |           1 | Producto demo 6
+         7 |           1 | Producto demo 7
+        10 |           1 | Producto demo 10
+        11 |           1 | Producto demo 11
+        14 |           1 | Producto demo 2
+        15 |           1 | Producto demo 3
+        18 |           1 | Producto demo 6
+        19 |           1 | Producto demo 7
+(10 rows)
+
+[10] ¿Quiénes son los clientes y qué pedidos tienen, incluyendo quienes aún no compran?
+π cliente.id_cliente, nombre, id_pedido (cliente ⟕ cliente.id_cliente = pedido.id_cliente (pedido))
+ id_cliente |     nombre      | id_pedido 
+------------+-----------------+-----------
+          1 | Cliente demo 1  |         1
+          1 | Cliente demo 1  |        17
+          2 | Cliente demo 2  |         2
+          2 | Cliente demo 2  |        18
+          3 | Cliente demo 3  |         3
+          3 | Cliente demo 3  |        19
+          4 | Cliente demo 4  |         4
+          4 | Cliente demo 4  |        20
+          5 | Cliente demo 5  |         5
+          6 | Cliente demo 6  |         6
+          7 | Cliente demo 7  |         7
+          8 | Cliente demo 8  |         8
+          9 | Cliente demo 9  |         9
+         10 | Cliente demo 10 |        10
+         11 | Cliente demo 11 |        11
+         12 | Cliente demo 12 |        12
+         13 | Cliente demo 13 |        13
+         14 | Cliente demo 14 |        14
+         15 | Cliente demo 15 |        15
+         16 | Cliente demo 16 |        16
+         17 | Cliente demo 17 |          
+         18 | Cliente demo 18 |          
+         19 | Cliente demo 19 |          
+         20 | Cliente demo 20 |          
+(24 rows)
+
+[11] ¿Cuántos pedidos hay por estado?
+γ estado; count(*) → total (pedido)
+   estado   | total 
+------------+-------
+ solicitado |     5
+ confirmado |     5
+ entregado  |     5
+ cancelado  |     5
+(4 rows)
+
+[12] ¿Cuántas unidades vendidas por producto aparecen en los pedidos entregados?
+γ id_producto; sum(cantidad) → unidades (detalle_pedido ⨝ (π id_pedido (σ estado = entregado (pedido))))
+ id_producto | unidades 
+-------------+----------
+           3 |        8
+           7 |        8
+          11 |        4
+(3 rows)
+
+[13] ¿Qué clientes pidieron todos los productos del conjunto demo 1 y 2?
+Compras = π id_cliente, id_producto (pedido ⨝ detalle_pedido)
+Requeridos = π id_producto (σ id_producto <= 2 (producto))
+Compras ÷ Requeridos
+ id_cliente 
+------------
+          1
+         13
+(2 rows)
+
+[14] ¿Qué productos del catálogo aparecen en algún renglón, incluyendo los no solicitados?
+π producto.id_producto, nombre, id_pedido, nro_renglon (producto ⟕ producto.id_producto = detalle_pedido.id_producto (detalle_pedido))
+ id_producto |      nombre      | id_pedido | nro_renglon 
+-------------+------------------+-----------+-------------
+           1 | Producto demo 1  |         1 |           1
+           1 | Producto demo 1  |        13 |           1
+           2 | Producto demo 2  |         1 |           2
+           2 | Producto demo 2  |         2 |           1
+           2 | Producto demo 2  |         5 |           2
+           2 | Producto demo 2  |         9 |           2
+           2 | Producto demo 2  |        13 |           2
+           2 | Producto demo 2  |        14 |           1
+           3 | Producto demo 3  |         3 |           1
+           3 | Producto demo 3  |        15 |           1
+           4 | Producto demo 4  |         4 |           1
+           4 | Producto demo 4  |        16 |           1
+           5 | Producto demo 5  |         5 |           1
+           5 | Producto demo 5  |        17 |           1
+           6 | Producto demo 6  |         6 |           1
+           6 | Producto demo 6  |        18 |           1
+           7 | Producto demo 7  |         7 |           1
+           7 | Producto demo 7  |        19 |           1
+           8 | Producto demo 8  |         8 |           1
+           8 | Producto demo 8  |        20 |           1
+           9 | Producto demo 9  |         9 |           1
+          10 | Producto demo 10 |        10 |           1
+          11 | Producto demo 11 |        11 |           1
+          12 | Producto demo 12 |        12 |           1
+          13 | Producto demo 13 |           |            
+          14 | Producto demo 14 |           |            
+          15 | Producto demo 15 |           |            
+          16 | Producto demo 16 |           |            
+          17 | Producto demo 17 |           |            
+          18 | Producto demo 18 |           |            
+          19 | Producto demo 19 |           |            
+          20 | Producto demo 20 |           |            
+(32 rows)
+
+[15] ¿Qué cuentas de administrador existen?
+π nombre_usuario, rol (σ rol = administrador (usuario ⨝ cuenta_personal))
+ nombre_usuario |      rol      
+----------------+---------------
+ cuenta_demo_11 | administrador
+(1 row)
+
+[16] ¿Cuál es el precio base mínimo y máximo por categoría?
+γ categoria; min(precio_base) → minimo, max(precio_base) → maximo (producto)
+ categoria | minimo | maximo 
+-----------+--------+--------
+ Galletas  |  60.00 | 240.00
+ Pasteles  |  50.00 | 230.00
+ Postres   |  70.00 | 220.00
+(3 rows)
+
+
+== OBRAS: muestra sintética incluida para probar las vistas del fork ==
+-- ¿Qué obras aparecen con retraso en el último corte del almacén?
+-- π obra_id,nombre_obra,dias_retraso (v_obras_retraso)
+ obra_id | nombre_obra | dias_retraso 
+---------+-------------+--------------
+ DEMO-O2 | Obra demo 2 |            3
+ DEMO-O3 | Obra demo 3 |            3
+(2 rows)
+
+-- ¿Qué eventos de informes de avance quedaron registrados por obra y día?
+-- π obra_id,nombre_obra,fecha_evento (σ codigo_evento = 'INFORME_AVANCE' (v_trazabilidad_obra))
+ obra_id | nombre_obra | fecha_evento 
+---------+-------------+--------------
+ DEMO-O1 | Obra demo 1 | 2026-01-01
+ DEMO-O2 | Obra demo 2 | 2026-01-01
+ DEMO-O3 | Obra demo 3 | 2026-01-01
+(3 rows)
+
+-- ¿Qué regiones y convocatorias tienen al menos un voto registrado?
+-- π region,anio_convocatoria,total_propuestas,total_votos (σ total_votos > 0 (v_participacion_ciudadana))
+     region     | anio_convocatoria | total_propuestas | total_votos 
+----------------+-------------------+------------------+-------------
+ Comunidad demo |              2026 |                1 |           1
+(1 row)
+
+
+== Exportación del grupo desde PostgreSQL ==
+OK: relax/grupo.txt generado.

@@ -1,0 +1,1 @@
+π id_pedido, nro_renglon, nombre (detalle_pedido ⨝ detalle_pedido.id_producto = producto.id_producto ∧ cantidad > 2 ∧ precio_unitario < precio_base * 2 (producto))

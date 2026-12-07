@@ -1,0 +1,184 @@
+group: Malu P6-8
+description: Datos sinteticos exportados desde PostgreSQL
+usuario = {id_usuario:number, nombre_usuario:string, tipo_cuenta:string
+1, 'cuenta_demo_1', 'cliente'
+10, 'cuenta_demo_10', 'cliente'
+11, 'cuenta_demo_11', 'personal'
+12, 'cuenta_demo_12', 'personal'
+13, 'cuenta_demo_13', 'personal'
+14, 'cuenta_demo_14', 'personal'
+15, 'cuenta_demo_15', 'personal'
+16, 'cuenta_demo_16', 'personal'
+17, 'cuenta_demo_17', 'personal'
+18, 'cuenta_demo_18', 'personal'
+19, 'cuenta_demo_19', 'personal'
+2, 'cuenta_demo_2', 'cliente'
+20, 'cuenta_demo_20', 'personal'
+3, 'cuenta_demo_3', 'cliente'
+4, 'cuenta_demo_4', 'cliente'
+5, 'cuenta_demo_5', 'cliente'
+6, 'cuenta_demo_6', 'cliente'
+7, 'cuenta_demo_7', 'cliente'
+8, 'cuenta_demo_8', 'cliente'
+9, 'cuenta_demo_9', 'cliente'
+}
+cliente = {id_cliente:number, nombre:string, telefono:string, direccion:string
+1, 'Cliente demo 1', '0000000001', null
+10, 'Cliente demo 10', '0000000010', null
+11, 'Cliente demo 11', '0000000011', null
+12, 'Cliente demo 12', '0000000012', null
+13, 'Cliente demo 13', '0000000013', null
+14, 'Cliente demo 14', '0000000014', null
+15, 'Cliente demo 15', '0000000015', null
+16, 'Cliente demo 16', '0000000016', null
+17, 'Cliente demo 17', '0000000017', null
+18, 'Cliente demo 18', '0000000018', null
+19, 'Cliente demo 19', '0000000019', null
+2, 'Cliente demo 2', '0000000002', null
+20, 'Cliente demo 20', '0000000020', null
+3, 'Cliente demo 3', '0000000003', null
+4, 'Cliente demo 4', '0000000004', null
+5, 'Cliente demo 5', '0000000005', null
+6, 'Cliente demo 6', '0000000006', null
+7, 'Cliente demo 7', '0000000007', null
+8, 'Cliente demo 8', '0000000008', null
+9, 'Cliente demo 9', '0000000009', null
+}
+cuenta_cliente = {id_usuario:number, id_cliente:number, fecha_alta_cliente:date, canal_preferido:string
+1, 1, 2026-11-01, 'WhatsApp'
+10, 10, 2026-11-01, 'web'
+2, 2, 2026-11-01, 'web'
+3, 3, 2026-11-01, 'WhatsApp'
+4, 4, 2026-11-01, 'web'
+5, 5, 2026-11-01, 'WhatsApp'
+6, 6, 2026-11-01, 'web'
+7, 7, 2026-11-01, 'WhatsApp'
+8, 8, 2026-11-01, 'web'
+9, 9, 2026-11-01, 'WhatsApp'
+}
+cuenta_personal = {id_usuario:number, rol:string, fecha_ingreso:date
+11, 'administrador', 2026-11-01
+12, 'empleado', 2026-11-01
+13, 'empleado', 2026-11-01
+14, 'empleado', 2026-11-01
+15, 'empleado', 2026-11-01
+16, 'empleado', 2026-11-01
+17, 'empleado', 2026-11-01
+18, 'empleado', 2026-11-01
+19, 'empleado', 2026-11-01
+20, 'empleado', 2026-11-01
+}
+pedido = {id_pedido:number, id_cliente:number, fecha_pedido:date, fecha_entrega:date, estado:string
+1, 1, 2026-11-02, 2026-11-04, 'solicitado'
+10, 10, 2026-11-11, 2026-11-13, 'confirmado'
+11, 11, 2026-11-12, 2026-11-14, 'entregado'
+12, 12, 2026-11-13, 2026-11-15, 'cancelado'
+13, 13, 2026-11-14, 2026-11-16, 'solicitado'
+14, 14, 2026-11-15, 2026-11-17, 'confirmado'
+15, 15, 2026-11-16, 2026-11-18, 'entregado'
+16, 16, 2026-11-17, 2026-11-19, 'cancelado'
+17, 1, 2026-11-18, 2026-11-20, 'solicitado'
+18, 2, 2026-11-19, 2026-11-21, 'confirmado'
+19, 3, 2026-11-20, 2026-11-22, 'entregado'
+2, 2, 2026-11-03, 2026-11-05, 'confirmado'
+20, 4, 2026-11-21, 2026-11-23, 'cancelado'
+3, 3, 2026-11-04, 2026-11-06, 'entregado'
+4, 4, 2026-11-05, 2026-11-07, 'cancelado'
+5, 5, 2026-11-06, 2026-11-08, 'solicitado'
+6, 6, 2026-11-07, 2026-11-09, 'confirmado'
+7, 7, 2026-11-08, 2026-11-10, 'entregado'
+8, 8, 2026-11-09, 2026-11-11, 'cancelado'
+9, 9, 2026-11-10, 2026-11-12, 'solicitado'
+}
+producto = {id_producto:number, nombre:string, descripcion:string, categoria:string, precio_base:number, disponible:boolean, imagen:string
+1, 'Producto demo 1', null, 'Pasteles', 50.00, true, null
+10, 'Producto demo 10', null, 'Pasteles', 140.00, false, null
+11, 'Producto demo 11', null, 'Galletas', 150.00, true, null
+12, 'Producto demo 12', null, 'Postres', 160.00, true, null
+13, 'Producto demo 13', null, 'Pasteles', 170.00, true, null
+14, 'Producto demo 14', null, 'Galletas', 180.00, true, null
+15, 'Producto demo 15', null, 'Postres', 190.00, false, null
+16, 'Producto demo 16', null, 'Pasteles', 200.00, true, null
+17, 'Producto demo 17', null, 'Galletas', 210.00, true, null
+18, 'Producto demo 18', null, 'Postres', 220.00, true, null
+19, 'Producto demo 19', null, 'Pasteles', 230.00, true, null
+2, 'Producto demo 2', null, 'Galletas', 60.00, true, null
+20, 'Producto demo 20', null, 'Galletas', 240.00, false, null
+3, 'Producto demo 3', null, 'Postres', 70.00, true, null
+4, 'Producto demo 4', null, 'Pasteles', 80.00, true, null
+5, 'Producto demo 5', null, 'Galletas', 90.00, false, null
+6, 'Producto demo 6', null, 'Postres', 100.00, true, null
+7, 'Producto demo 7', null, 'Pasteles', 110.00, true, null
+8, 'Producto demo 8', null, 'Galletas', 120.00, true, null
+9, 'Producto demo 9', null, 'Postres', 130.00, true, null
+}
+detalle_pedido = {id_pedido:number, nro_renglon:number, id_producto:number, cantidad:number, precio_unitario:number, personalizacion:string
+1, 1, 1, 2, 50.00, null
+1, 2, 2, 2, 60.00, null
+10, 1, 10, 3, 140.00, null
+11, 1, 11, 4, 150.00, null
+12, 1, 12, 1, 160.00, null
+13, 1, 1, 2, 50.00, null
+13, 2, 2, 2, 60.00, null
+14, 1, 2, 3, 60.00, null
+15, 1, 3, 4, 70.00, null
+16, 1, 4, 1, 80.00, null
+17, 1, 5, 2, 90.00, null
+18, 1, 6, 3, 100.00, null
+19, 1, 7, 4, 110.00, null
+2, 1, 2, 3, 60.00, null
+20, 1, 8, 1, 120.00, null
+3, 1, 3, 4, 70.00, null
+4, 1, 4, 1, 80.00, null
+5, 1, 5, 2, 90.00, null
+5, 2, 2, 2, 60.00, null
+6, 1, 6, 3, 100.00, null
+7, 1, 7, 4, 110.00, null
+8, 1, 8, 1, 120.00, null
+9, 1, 9, 2, 130.00, null
+9, 2, 2, 2, 60.00, null
+}
+inventario = {id_inventario:number, id_producto:number, cantidad_disponible:number, fecha_actualizacion:date
+1, 1, 2, 2026-12-03
+10, 10, 20, 2026-12-03
+11, 11, 22, 2026-12-03
+12, 12, 24, 2026-12-03
+13, 13, 26, 2026-12-03
+14, 14, 28, 2026-12-03
+15, 15, 30, 2026-12-03
+16, 16, 32, 2026-12-03
+17, 17, 34, 2026-12-03
+18, 18, 36, 2026-12-03
+19, 19, 38, 2026-12-03
+2, 2, 4, 2026-12-03
+20, 20, 40, 2026-12-03
+3, 3, 6, 2026-12-03
+4, 4, 8, 2026-12-03
+5, 5, 10, 2026-12-03
+6, 6, 12, 2026-12-03
+7, 7, 14, 2026-12-03
+8, 8, 16, 2026-12-03
+9, 9, 18, 2026-12-03
+}
+movimiento_inventario = {id_inventario:number, nro_movimiento:number, fecha:date, tipo:string, cantidad:number, motivo:string
+1, 1, 2026-12-03, 'entrada', 2, 'Carga de muestra'
+10, 1, 2026-12-03, 'entrada', 20, 'Carga de muestra'
+11, 1, 2026-12-03, 'entrada', 22, 'Carga de muestra'
+12, 1, 2026-12-03, 'entrada', 24, 'Carga de muestra'
+13, 1, 2026-12-03, 'entrada', 26, 'Carga de muestra'
+14, 1, 2026-12-03, 'entrada', 28, 'Carga de muestra'
+15, 1, 2026-12-03, 'entrada', 30, 'Carga de muestra'
+16, 1, 2026-12-03, 'entrada', 32, 'Carga de muestra'
+17, 1, 2026-12-03, 'entrada', 34, 'Carga de muestra'
+18, 1, 2026-12-03, 'entrada', 36, 'Carga de muestra'
+19, 1, 2026-12-03, 'entrada', 38, 'Carga de muestra'
+2, 1, 2026-12-03, 'entrada', 4, 'Carga de muestra'
+20, 1, 2026-12-03, 'entrada', 40, 'Carga de muestra'
+3, 1, 2026-12-03, 'entrada', 6, 'Carga de muestra'
+4, 1, 2026-12-03, 'entrada', 8, 'Carga de muestra'
+5, 1, 2026-12-03, 'entrada', 10, 'Carga de muestra'
+6, 1, 2026-12-03, 'entrada', 12, 'Carga de muestra'
+7, 1, 2026-12-03, 'entrada', 14, 'Carga de muestra'
+8, 1, 2026-12-03, 'entrada', 16, 'Carga de muestra'
+9, 1, 2026-12-03, 'entrada', 18, 'Carga de muestra'
+}

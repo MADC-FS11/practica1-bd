@@ -1,0 +1,1 @@
+π nombre_usuario, rol (σ rol = 'administrador' (usuario ⨝ cuenta_personal))

@@ -1,0 +1,1 @@
+π producto.id_producto, nombre, id_pedido, nro_renglon (producto ⟕ producto.id_producto = detalle_pedido.id_producto (detalle_pedido))

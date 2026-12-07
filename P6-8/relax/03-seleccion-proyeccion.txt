@@ -1,0 +1,1 @@
+π id_pedido, id_cliente (σ estado = 'entregado' (pedido))

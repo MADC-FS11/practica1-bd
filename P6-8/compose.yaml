@@ -1,0 +1,48 @@
+name: practica6-8
+x-postgres: &postgres
+  image: postgres:16-alpine
+x-basic: &basic
+  POSTGRES_USER: practica
+  POSTGRES_PASSWORD: ${P678_DEMO_PASSWORD:-p678-local-demo}
+x-check: &check
+  test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U practica -d \"$$POSTGRES_DB\""]
+  interval: 2s
+  timeout: 4s
+  retries: 60
+services:
+  malu:
+    <<: *postgres
+    environment:
+      <<: *basic
+      POSTGRES_DB: malu_p678
+    healthcheck: *check
+    volumes:
+      - malu_datos:/var/lib/postgresql/data
+      - ./migraciones:/docker-entrypoint-initdb.d:ro
+  obras:
+    <<: *postgres
+    environment:
+      <<: *basic
+      POSTGRES_DB: obras_p678
+    healthcheck: *check
+    volumes:
+      - obras_datos:/var/lib/postgresql/data
+      - ./obras/upstream:/docker-entrypoint-initdb.d:ro
+  runner:
+    <<: *postgres
+    depends_on:
+      malu:
+        condition: service_healthy
+      obras:
+        condition: service_healthy
+    environment:
+      PGUSER: practica
+      PGPASSWORD: ${P678_DEMO_PASSWORD:-p678-local-demo}
+      PGCLIENTENCODING: UTF8
+    volumes:
+      - .:/work
+    working_dir: /work
+    entrypoint: ["sh", "/work/ejecutar.sh"]
+volumes:
+  malu_datos:
+  obras_datos:
