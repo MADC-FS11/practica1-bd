@@ -1,0 +1,16 @@
+BEGIN;
+CREATE TEMP TABLE banco_pedido (folio integer, id_cliente integer, total numeric);
+INSERT INTO banco_pedido SELECT g,1+g%1000,40+g%300 FROM generate_series(1,120000) g;
+ANALYZE banco_pedido;
+SELECT COUNT(*) AS renglones FROM banco_pedido;
+EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM banco_pedido WHERE id_cliente=17;
+SAVEPOINT carga_sin_indice;
+EXPLAIN (ANALYZE, BUFFERS) INSERT INTO banco_pedido SELECT g,1+g%1000,40+g%300 FROM generate_series(120001,130000) g;
+ROLLBACK TO carga_sin_indice;
+CREATE INDEX banco_pedido_cliente_idx ON banco_pedido(id_cliente);
+ANALYZE banco_pedido;
+EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM banco_pedido WHERE id_cliente=17;
+EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM banco_pedido WHERE total>325;
+SELECT pg_size_pretty(pg_relation_size('banco_pedido_cliente_idx')) AS tamano_indice;
+EXPLAIN (ANALYZE, BUFFERS) INSERT INTO banco_pedido SELECT g,1+g%1000,40+g%300 FROM generate_series(120001,130000) g;
+ROLLBACK;
