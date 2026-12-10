@@ -1,0 +1,2 @@
+-- ¿Cómo acumula su compra cada cliente pedido a pedido?
+WITH t AS (SELECT p.id_cliente,p.id_pedido,p.fecha_pedido,SUM(d.cantidad*d.precio_unitario) total FROM pedido p JOIN detalle_pedido d USING(id_pedido) GROUP BY p.id_cliente,p.id_pedido,p.fecha_pedido) SELECT id_cliente,id_pedido,total,SUM(total) OVER (PARTITION BY id_cliente ORDER BY fecha_pedido,id_pedido ROWS UNBOUNDED PRECEDING) acumulado FROM t ORDER BY 1,2;
